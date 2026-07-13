@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recherche de pays</title>
+    <meta
+      name="description"
+      content="Recherchez un pays et affichez sa fiche d’identité à partir de l’API REST Countries v5."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <section id="recherche" class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Repérage</p>
+          <h2>Découvrez un pays en quelques secondes</h2>
+
+          <form id="country-form" class="search-form" novalidate>
+            <label class="sr-only" for="country-input">Nom du pays</label>
+            <input
+              id="country-input"
+              name="country"
+              type="text"
+              placeholder="Ex. Haïti, Japon, Brésil…"
+              autocomplete="off"
+              aria-describedby="country-error"
+            />
+            <button type="submit">Explorer</button>
+          </form>
+          <p id="country-error" class="field-error" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <section id="resultat" class="results" aria-live="polite" aria-atomic="true">
+        <div id="loading-indicator" class="status loading" hidden>
+          <p>Chargement des données…</p>
+        </div>
+
+        <p id="status-message" class="status" hidden></p>
+
+        <article id="country-card" class="country-card" hidden>
+          <div class="flag-wrap">
+            <img id="card-flag-img" src="" alt="" />
+          </div>
+          <div class="card-body">
+            <p class="eyebrow">Fiche d’identité</p>
+            <h3 id="card-name"></h3>
+            <dl>
+              <div>
+                <dt>Capitale</dt>
+                <dd id="card-capital"></dd>
+              </div>
+              <div>
+                <dt>Population</dt>
+                <dd id="card-population"></dd>
+              </div>
+              <div>
+                <dt>Région</dt>
+                <dd id="card-region"></dd>
+              </div>
+              <div>
+                <dt>Monnaie</dt>
+                <dd id="card-currency"></dd>
+              </div>
+              <div>
+                <dt>Langues</dt>
+                <dd id="card-languages"></dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <div id="empty-state" class="empty-state">
+          <p>Aucun pays affiché pour l’instant. Lancez une recherche.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
