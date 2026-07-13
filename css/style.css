@@ -70,6 +70,7 @@ h1, h2, h3 {
   border: 1px solid var(--border);
   border-radius: 10px;
   font-size: 1rem;
+  box-sizing: border-box;
 }
 
 .search-form button {
@@ -163,6 +164,7 @@ h1, h2, h3 {
 }
 
 @media (max-width: 700px) {
+  .search-form input { height: 20%; width: 100%; max-width: 100%; box-sizing: border-box; }
   .country-card { grid-template-columns: 1fr; }
   .card-body div { flex-direction: column; align-items: flex-start; }
   .card-body dd { text-align: left; }
